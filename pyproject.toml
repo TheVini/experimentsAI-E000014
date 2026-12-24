@@ -1,0 +1,16 @@
+[project]
+name = "e014-maxplus-parallel-branch"
+version = "0.1.0"
+description = "ExperimentsAI E000014: max-plus layer as a parallel residual branch next to a dense layer on CIFAR-10"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,13 @@
+{
+ "arm": "dense+dense@w16",
+ "trial": 5,
+ "cfg": {
+  "lr": 0.0007631936355794902,
+  "weight_decay": 9.078043155439676e-05,
+  "head_init_mult": 0.15870459442436627
+ },
+ "acc": 85.78,
+ "train_seconds": 61.098441766007454,
+ "diverged": false,
+ "final_loss": 0.27524101734161377
+}

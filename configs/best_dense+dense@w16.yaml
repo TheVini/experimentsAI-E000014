@@ -1,0 +1,6 @@
+arm: dense+dense@w16
+head_init_mult: 0.10559668994105005
+lr: 0.004703944011280254
+val_acc_mean3: 89.35333333333334
+val_acc_seed1000: 89.0
+weight_decay: 0.06211716247976552

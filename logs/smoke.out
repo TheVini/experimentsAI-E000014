@@ -1,0 +1,7 @@
+dense {'acc': 64.34, 'train_seconds': 22.047131544000877, 'diverged': False, 'final_loss': 1.0894463062286377}
+dense+dense {'acc': 63.56, 'train_seconds': 9.534920764999697, 'diverged': False, 'final_loss': 1.1010332107543945}
+dense+tropical {'acc': 59.96, 'train_seconds': 10.827008303000184, 'diverged': False, 'final_loss': 1.2347297668457031}
+dense+tropical_gate {'acc': 63.94, 'train_seconds': 10.682061993000389, 'diverged': False, 'final_loss': 1.0999996662139893}
+dense@w16 {'acc': 58.94, 'train_seconds': 8.180896491001477, 'diverged': False, 'final_loss': 1.3577823638916016}
+dense+dense@w16 {'acc': 57.78, 'train_seconds': 9.522965225005464, 'diverged': False, 'final_loss': 1.3627195358276367}
+dense+tropical@w16 {'acc': 51.54, 'train_seconds': 9.906203345002723, 'diverged': False, 'final_loss': 1.5124282836914062}

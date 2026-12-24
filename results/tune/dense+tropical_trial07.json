@@ -1,0 +1,13 @@
+{
+ "arm": "dense+tropical",
+ "trial": 7,
+ "cfg": {
+  "lr": 0.009668589722412364,
+  "weight_decay": 0.07116686847825543,
+  "head_init_mult": 1.5109572150959114
+ },
+ "acc": 89.6,
+ "train_seconds": 79.41661943300278,
+ "diverged": false,
+ "final_loss": 0.13633333146572113
+}

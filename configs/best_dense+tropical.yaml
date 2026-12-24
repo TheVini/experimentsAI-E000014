@@ -1,0 +1,6 @@
+arm: dense+tropical
+head_init_mult: 1.5109572150959114
+lr: 0.009668589722412364
+val_acc_mean3: 90.10666666666667
+val_acc_seed1000: 89.6
+weight_decay: 0.07116686847825543

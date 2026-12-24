@@ -1,0 +1,13 @@
+{
+ "arm": "dense+tropical_gate",
+ "trial": 7,
+ "cfg": {
+  "lr": 0.0019200287947988115,
+  "weight_decay": 2.3607733112553668e-05,
+  "head_init_mult": 1.190619165780161
+ },
+ "acc": 87.38,
+ "train_seconds": 79.74850844399771,
+ "diverged": false,
+ "final_loss": 0.17694023251533508
+}

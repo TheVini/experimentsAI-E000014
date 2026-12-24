@@ -1,0 +1,173 @@
+id: E000014-r2
+title: Max-plus layer as a parallel residual branch next to a dense layer on CIFAR-10 (revised version r2)
+slug: maxplus-parallel-branch
+status: concluded
+derived_from: E000014
+techniques:
+- tropical (max-plus) layers
+- parallel branch
+- hybrid linear-morphological network
+references:
+- title: Training Deep Morphological Neural Networks as Universal Approximators (arXiv:2505.09710)
+  url: https://arxiv.org/abs/2505.09710
+  reason: hybrid linear-morphological
+- title: Sparse Hybrid Linear-Morphological Networks (arXiv:2504.09289)
+  url: https://arxiv.org/abs/2504.09289
+  reason: max-plus block
+- title: Compound and Parallel Modes of Tropical CNNs (arXiv:2504.06881)
+  url: https://arxiv.org/abs/2504.06881
+  reason: tropical CNN modes
+- title: An Alternative Practice of Tropical Convolution (arXiv:2103.02096)
+  url: https://arxiv.org/abs/2103.02096
+  reason: tropical CNN
+- title: Learning Deep Morphological Networks with Neural Architecture Search (arXiv:2106.07714)
+  url: https://arxiv.org/abs/2106.07714
+  reason: morphological NAS
+- title: Krizhevsky. Learning Multiple Layers of Features from Tiny Images (2009)
+  url: https://www.cs.toronto.edu/~kriz/cifar.html
+  reason: CIFAR-10
+- title: Fotopoulos, Garoufis, Maragos. Sparse Hybrid Linear-Morphological Networks (arXiv:2504.09289), found again in the
+    2026-12-24 search
+  url: https://arxiv.org/html/2504.09289v1
+  reason: morphological layers in classification heads on CIFAR-10; no capacity-matched control found
+fields:
+- neural network architecture
+- image classification
+hypothesis:
+  h1: 'Version 1 holds under a stricter protocol: the dense + max-plus head differs from the plain dense head and from the
+    dense + dense head by at least 1.0 pp CIFAR-10 test accuracy (v1: equivalent, -0.16 and -0.13 pp), at head width 256 and
+    at the capacity-limited width 16.'
+  h0: A difference beyond 1.0 pp is rejected only if TOST at alpha 0.05 (margin 1.0 pp) shows equivalence; otherwise inconclusive.
+  preregistered_on: '2026-12-23'
+  preregistered_commit: 5c25a25
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- tropical (max-plus) layers
+- parallel branch
+- hybrid linear-morphological network
+- negative results
+- reproducibility
+revision_of:
+  experiment: E000014
+  reason: The CIFAR-10 head is not capacity-limited, so the equivalence verdict had little power to detect a benefit of the
+    extra branch; all arms picked the same tuning draw.
+pros:
+- A parallel max-plus branch does not hurt accuracy at width 256 (-0.06 pp vs dense, equivalent within 1.0 pp), as in v1
+- With a capacity-limited head (width 16) it adds +0.50 pp over the plain dense head (Holm p = 0.0016), still equivalent within
+  the 1.0 pp margin
+- 'The matched dense+dense control separates the effect: the max-plus branch is +0.09 pp over it at width 16, so no benefit
+  from the max-plus structure itself'
+cons:
+- 'No gain beyond extra capacity: +0.09 pp over dense+dense at width 16 (CI [-0.18, +0.37])'
+- About 1.3x slower in eager PyTorch at width 256 (89 s against 68 s per run on a shared GPU)
+- A second dense branch at width 256 lowers accuracy by 0.60 pp (v1 -0.03), so the dense+dense control is not neutral and
+  the +0.54 pp over it is partly a weak control
+- One small CNN trunk on CIFAR-10; max-plus branch with default initialization
+potential_benefits: Shows that the max-plus operation as such neither helps nor hurts in a hybrid head, and that a capacity-matched
+  dense control is needed before crediting a morphological branch
+conclusion: 'Version 1 is replicated under the stricter protocol (independent tuning draws per arm at 30 epochs, 3 tuning
+  seeds): both width-256 confirmatory comparisons are again equivalent within +-1.0 pp (max-plus branch vs dense -0.06 pp,
+  vs dense+dense +0.54 pp). With a capacity-limited head (width 16) the max-plus branch gains +0.50 pp over the plain dense
+  head but only +0.09 pp over the parameter- and op-matched dense+dense control, so the gain is extra capacity, not the max-plus
+  operation. A second dense branch at width 256 now costs 0.60 pp (v1 -0.03).'
+abstract: Version 1 found that a parallel max-plus branch next to each dense head layer is equivalent to a dense head and
+  to a parameter-matched dense+dense head within 1 pp on CIFAR-10, with a head that was not capacity-limited. We repeat it
+  with independent tuning draws per arm at 30 epochs and three tuning seeds, and add a capacity-limited family with width-16
+  heads. At width 256 both confirmatory comparisons are again equivalent (-0.06 and +0.54 pp). At width 16 the max-plus branch
+  gains +0.50 pp over the dense head but only +0.09 pp over the dense+dense control, both within the 1.0 pp margin. Version
+  1 is replicated; the narrow-head gain is attributable to added capacity, and a second dense branch at width 256 now costs
+  0.60 pp.
+concluded_on: '2026-12-24'
+findings:
+- id: F-107
+  kind: 'null'
+  statement: 'With independent tuning draws, 30-epoch tuning and 3 tuning seeds, a parallel max-plus branch next to each dense
+    head layer (width 256) vs the dense head: -0.06 pp (95% CI [-0.29, +0.17], d = -0.24, Holm p = 0.60; TOST p < 1e-4) and
+    vs the dense+dense head +0.54 pp ([+0.32, +0.76], d = +2.33, Holm p = 0.0002; TOST p = 0.0002): both equivalent within
+    +-1.0 pp, as in v1. Supersedes F-038.'
+  leads_to: []
+  contradicted_by: []
+  supersedes:
+  - F-038
+- id: F-108
+  kind: negative
+  statement: A second dense branch in the width-256 head lowers CIFAR-10 accuracy by 0.60 pp (95% CI [-0.78, -0.42], d = -3.12,
+    exploratory uncorrected), against -0.03 pp in v1; equivalent within 1.0 pp, but the control is not neutral. Supersedes
+    F-039.
+  leads_to: []
+  contradicted_by: []
+  supersedes:
+  - F-039
+- id: F-109
+  kind: 'null'
+  statement: With a capacity-limited head (width 16, dense head 88.78%), the max-plus branch gains +0.50 pp over the dense
+    head (95% CI [+0.25, +0.76], d = +1.91, Holm p = 0.0016) but only +0.09 pp over the parameter- and op-matched dense+dense
+    head ([-0.18, +0.37], p = 0.47); both equivalent within +-1.0 pp, so the gain is extra capacity rather than the max-plus
+    operation.
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+ers:
+  conclusion:
+    date: '2026-12-24'
+    N: 1.5
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 2.0
+    justification:
+      N: Hybrid linear-morphological networks (Fotopoulos et al. 2025), tropical CNN parallel modes and max-plus blocks exist;
+        the 2026-12-24 searches (snippet-level) found no ablation that compares a parallel max-plus branch with a second linear
+        branch at matched parameters and operations, so the contribution is a capacity-matched control rather than a new layer.
+      E: '10 seeds per arm, seven arms in two head widths, 12 independent tuning trials per arm at 30 epochs with 3 tuning
+        seeds, Holm within each family of 2 and TOST margin 1.0 pp; equivalence is confirmed in both width-256 comparisons
+        (-0.06 and +0.54 pp, TOST p <= 0.0002) and replicates version 1; at width 16 the branch gains +0.50 pp over the dense
+        head (d = +1.91) and +0.09 pp over the matched dense+dense control, both equivalent; the control itself loses 0.60
+        pp at width 256. Limits: one small trunk, one dataset, default max-plus initialization.'
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit 5c25a25), CIFAR-10 from torchvision; about
+        5.3 h of summed run time on one consumer GPU, mostly alone; one-command script, but not run from a clean clone and
+        not bit-deterministic.
+      T: 'TRL 3: experimental proof of concept on a small CNN head.'
+      A: 'Practical conclusion: a parallel max-plus branch in a CIFAR-10 head is safe but gives no benefit beyond adding capacity,
+        and costs about 1.3x more seconds per run in eager PyTorch; directly usable as a reminder to add a capacity-matched
+        control, limit: small head and one dataset.'
+      C: Morphological and tropical layers in hybrid networks are an active niche in 2025.
+    search_queries:
+    - tropical max-plus layer parallel branch alongside linear layer classification head CIFAR-10 parameter-matched control
+    - hybrid linear-morphological neural network ablation extra branch capacity versus second linear branch accuracy
+  last_commit:
+    date: '2026-12-24'
+    N: 1.5
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 2.0
+    justification:
+      N: Hybrid linear-morphological networks (Fotopoulos et al. 2025), tropical CNN parallel modes and max-plus blocks exist;
+        the 2026-12-24 searches (snippet-level) found no ablation that compares a parallel max-plus branch with a second linear
+        branch at matched parameters and operations, so the contribution is a capacity-matched control rather than a new layer.
+      E: '10 seeds per arm, seven arms in two head widths, 12 independent tuning trials per arm at 30 epochs with 3 tuning
+        seeds, Holm within each family of 2 and TOST margin 1.0 pp; equivalence is confirmed in both width-256 comparisons
+        (-0.06 and +0.54 pp, TOST p <= 0.0002) and replicates version 1; at width 16 the branch gains +0.50 pp over the dense
+        head (d = +1.91) and +0.09 pp over the matched dense+dense control, both equivalent; the control itself loses 0.60
+        pp at width 256. Limits: one small trunk, one dataset, default max-plus initialization.'
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit 5c25a25), CIFAR-10 from torchvision; about
+        5.3 h of summed run time on one consumer GPU, mostly alone; one-command script, but not run from a clean clone and
+        not bit-deterministic.
+      T: 'TRL 3: experimental proof of concept on a small CNN head.'
+      A: 'Practical conclusion: a parallel max-plus branch in a CIFAR-10 head is safe but gives no benefit beyond adding capacity,
+        and costs about 1.3x more seconds per run in eager PyTorch; directly usable as a reminder to add a capacity-matched
+        control, limit: small head and one dataset.'
+      C: Morphological and tropical layers in hybrid networks are an active niche in 2025.
+    search_queries:
+    - tropical max-plus layer parallel branch alongside linear layer classification head CIFAR-10 parameter-matched control
+    - hybrid linear-morphological neural network ablation extra branch capacity versus second linear branch accuracy

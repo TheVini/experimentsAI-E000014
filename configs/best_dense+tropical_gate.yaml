@@ -1,0 +1,6 @@
+arm: dense+tropical_gate
+head_init_mult: 0.44686326376399993
+lr: 0.008365124080473553
+val_acc_mean3: 89.97333333333331
+val_acc_seed1000: 89.64
+weight_decay: 0.09308919809720761
