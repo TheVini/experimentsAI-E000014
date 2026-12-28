@@ -14,8 +14,8 @@ This repository is one experiment of the [experimentsAI](https://github.com/TheV
 | Conclusion | Version 1 is replicated under the stricter protocol (independent tuning draws per arm at 30 epochs, 3 tuning seeds): both width-256 confirmatory comparisons are again equivalent within +-1.0 pp (max-plus branch vs dense -0.06 pp, vs dense+dense +0.54 pp). With a capacity-limited head (width 16) the max-plus branch gains +0.50 pp over the plain dense head but only +0.09 pp over the parameter- and op-matched dense+dense control, so the gain is extra capacity, not the max-plus operation. A second dense branch at width 256 now costs 0.60 pp (v1 -0.03). |
 | Concluded on | 2026-12-24 |
 | Fields that may benefit | neural network architecture, image classification |
-| Relevance at conclusion | 2.25 |
-| Relevance at last commit | 2.25 |
+| Relevance at conclusion | 2.18N 1.5 · E 3.5 · R 3 · T 1.25 · A 1 · C 2 |
+| Relevance at last commit | 2.18N 1.5 · E 3.5 · R 3 · T 1.25 · A 1 · C 2 |
 | DOI (Zenodo) | [10.5281/zenodo.25605908](https://doi.org/10.5281/zenodo.25605908) (all versions); v1.0.0: [10.5281/zenodo.25605909](https://doi.org/10.5281/zenodo.25605909) |
 | Hugging Face dataset | [Vigomba/experimentsAI-E000014](https://huggingface.co/datasets/Vigomba/experimentsAI-E000014) |
 <!-- END:index-row -->
@@ -26,7 +26,9 @@ Author: Vinicius Gomes de Barros ([ORCID 0009-0008-5124-9603](https://orcid.org/
 
 Browse all published experiments on the Hugging Face Space: [Vigomba/experimentsAI](https://huggingface.co/spaces/Vigomba/experimentsAI).
 
-Status: **concluded** · Concluded on: 2026-12-24 · ERS at conclusion: 2.25 · ERS at last commit: 2.25 · Total processing time: 05:19:07 (sum of all run durations in `logs/runs.jsonl`, smoke tests included) · Revised version (r2) of E000014, whose results stay unchanged as version 1 · Plan pre-registered by commit `5c25a25` (pushed to `origin/exp/E000014-r2` before the first tuning or final run).
+> **ERS re-scored on 2026-12-27:** ERS at conclusion 2.25 to 2.18 (A 1.5 to 1.0). Results, code and data are unchanged; only the relevance score was revised after a review of identical score vectors (see section 5 and `experiment.yaml`, `rescored_on`). The six components (N novelty, E evidence, R reproducibility, T readiness, A applicability, C timeliness) are shown under each ERS in the tables.
+
+Status: **concluded** · Concluded on: 2026-12-24 · ERS at conclusion: 2.18 · ERS at last commit: 2.18 · Total processing time: 05:19:07 (sum of all run durations in `logs/runs.jsonl`, smoke tests included) · Revised version (r2) of E000014, whose results stay unchanged as version 1 · Plan pre-registered by commit `5c25a25` (pushed to `origin/exp/E000014-r2` before the first tuning or final run).
 
 ## Why this revision exists
 
@@ -155,7 +157,7 @@ Exploratory / ablation comparisons (uncorrected)
 
 ## 5. Relevance score
 
-Both dates: 2026-12-24. ERS = **2.25** (N 1.5, E 3.5, R 3.0, TRL 3 -> T 1.25, A 1.5, C 2.0).
+Both dates: 2026-12-24. ERS = **2.18** (N 1.5, E 3.5, R 3.0, TRL 3 -> T 1.25, A 1.0, C 2.0). Re-scored on 2026-12-27 (was 2.25): A applicability 1.5 to 1.0.
 
 | Criterion | Score | Justification |
 |---|---|---|
@@ -163,27 +165,28 @@ Both dates: 2026-12-24. ERS = **2.25** (N 1.5, E 3.5, R 3.0, TRL 3 -> T 1.25, A 
 | E evidence | 3.5 | 10 seeds per arm, seven arms in two head widths, 12 independent tuning trials per arm at 30 epochs with 3 tuning seeds, Holm within each family of 2 and TOST margin 1.0 pp; equivalence is confirmed in both width-256 comparisons (-0.06 and +0.54 pp, TOST p <= 0.0002) and replicates version 1; at width 16 the branch gains +0.50 pp over the dense head (d = +1.91) and +0.09 pp over the matched dense+dense control, both equivalent; the control itself loses 0.60 pp at width 256. Limits: one small trunk, one dataset, default max-plus initialization. |
 | R reproducibility | 3.0 | Pinned uv.lock, committed code, plan pushed before the first run (commit 5c25a25), CIFAR-10 from torchvision; about 5.3 h of summed run time on one consumer GPU, mostly alone; one-command script, but not run from a clean clone and not bit-deterministic. |
 | T readiness | TRL 3 (T = 1.25) | Experimental proof of concept on a small CNN head. |
-| A applicability | 1.5 | Practical conclusion: a parallel max-plus branch in a CIFAR-10 head is safe but gives no benefit beyond adding capacity, and costs about 1.3x more seconds per run in eager PyTorch; directly usable as a reminder to add a capacity-matched control, limit: small head and one dataset. |
+| A applicability | 1.0 | Practical conclusion: a parallel max-plus branch in a CIFAR-10 head is safe but gives no benefit beyond adding capacity, and costs about 1.3x more seconds per run in eager PyTorch; directly usable as a reminder to add a capacity-matched control, limit: small head and one dataset. Re-scored on 2026-12-27 from 1.5 to 1.0: the conclusion says the branch is safe but gives no benefit beyond added capacity and costs about 1.3 times more seconds per run, so the practical gain is that of a narrow setting with no gain (anchor 1), like the other null results scored 1.0. |
 | C timeliness | 2.0 | Morphological and tropical layers in hybrid networks are an active niche in 2025. |
 
 Search queries: "tropical max-plus layer parallel branch alongside linear layer classification head CIFAR-10 parameter-matched control"; "hybrid linear-morphological neural network ablation extra branch capacity versus second linear branch accuracy".
 
 <!-- BEGIN:ers-validation (generated by tools/validate_ers.py) -->
 
-### 5.1 ERS validation: PASS
+### 5.1 ERS validation: WARN
 
-`tools/validate_ers.py` run on 2026-12-24: recomputes the ERS, checks that each justification cites this experiment's own evidence, and compares the six sub-scores with the previous 5 experiments to detect carried-over scores.
+`tools/validate_ers.py` run on 2026-12-27: recomputes the ERS, checks that each justification cites this experiment's own evidence, and compares the six sub-scores with the previous 5 experiments to detect carried-over scores.
 
 | Experiment | N | E | R | TRL | T | A | C | ERS (conclusion) |
 |---|---|---|---|---|---|---|---|---|
-| E000011 | 1.5 | 4.0 | 2.5 | 3 | 1.25 | 2.5 | 3.5 | 2.60 |
-| E000011-r2 | 1.5 | 4.0 | 2.5 | 3 | 1.25 | 2.5 | 3.5 | 2.60 |
 | E000012 | 1.0 | 4.0 | 2.5 | 3 | 1.25 | 2.5 | 3.0 | 2.43 |
+| E000012-r2 | 1.5 | 3.0 | 3.0 | 3 | 1.25 | 1.5 | 2.0 | 2.13 |
 | E000013 | 1.0 | 4.0 | 2.5 | 3 | 1.25 | 2.0 | 2.5 | 2.30 |
+| E000013-r2 | 1.5 | 3.5 | 3.0 | 3 | 1.25 | 1.5 | 2.5 | 2.30 |
 | E000014 | 0.5 | 3.5 | 2.5 | 3 | 1.25 | 1.5 | 2.0 | 1.93 |
-| **E000014-r2 (this)** | 1.5 | 3.5 | 3.0 | 3 | 1.25 | 1.5 | 2.0 | 2.25 |
+| **E000014-r2 (this)** | 1.5 | 3.5 | 3.0 | 3 | 1.25 | 1.0 | 2.0 | 2.18 |
 
-No failure and no warning.
+- WARN: R: sentence identical to E000012-r2: "one-command script, but not run from a clean clone and not bit-determi..."  [+1 more previous experiments]
+- WARN: T: justification is a near duplicate of E000013-r2 (Jaccard 0.91)
 
 <!-- END:ers-validation -->
 

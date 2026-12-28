@@ -58,6 +58,8 @@ revision_of:
   experiment: E000014
   reason: The CIFAR-10 head is not capacity-limited, so the equivalence verdict had little power to detect a benefit of the
     extra branch; all arms picked the same tuning draw.
+  verdict: replicated
+  verdict_detail: both width-256 equivalence verdicts agree; narrow-head gain explained by capacity
 pros:
 - A parallel max-plus branch does not hurt accuracy at width 256 (-0.06 pp vs dense, equivalent within 1.0 pp), as in v1
 - With a capacity-limited head (width 16) it adds +0.50 pp over the plain dense head (Holm p = 0.0016), still equivalent within
@@ -121,7 +123,7 @@ ers:
     E: 3.5
     R: 3.0
     trl: 3
-    A: 1.5
+    A: 1.0
     C: 2.0
     justification:
       N: Hybrid linear-morphological networks (Fotopoulos et al. 2025), tropical CNN parallel modes and max-plus blocks exist;
@@ -138,18 +140,21 @@ ers:
       T: 'TRL 3: experimental proof of concept on a small CNN head.'
       A: 'Practical conclusion: a parallel max-plus branch in a CIFAR-10 head is safe but gives no benefit beyond adding capacity,
         and costs about 1.3x more seconds per run in eager PyTorch; directly usable as a reminder to add a capacity-matched
-        control, limit: small head and one dataset.'
+        control, limit: small head and one dataset. Re-scored on 2026-12-27 from 1.5 to 1.0: the conclusion says the branch
+        is safe but gives no benefit beyond added capacity and costs about 1.3 times more seconds per run, so the practical
+        gain is that of a narrow setting with no gain (anchor 1), like the other null results scored 1.0.'
       C: Morphological and tropical layers in hybrid networks are an active niche in 2025.
     search_queries:
     - tropical max-plus layer parallel branch alongside linear layer classification head CIFAR-10 parameter-matched control
     - hybrid linear-morphological neural network ablation extra branch capacity versus second linear branch accuracy
+    rescored_on: '2026-12-27'
   last_commit:
     date: '2026-12-24'
     N: 1.5
     E: 3.5
     R: 3.0
     trl: 3
-    A: 1.5
+    A: 1.0
     C: 2.0
     justification:
       N: Hybrid linear-morphological networks (Fotopoulos et al. 2025), tropical CNN parallel modes and max-plus blocks exist;
@@ -166,8 +171,11 @@ ers:
       T: 'TRL 3: experimental proof of concept on a small CNN head.'
       A: 'Practical conclusion: a parallel max-plus branch in a CIFAR-10 head is safe but gives no benefit beyond adding capacity,
         and costs about 1.3x more seconds per run in eager PyTorch; directly usable as a reminder to add a capacity-matched
-        control, limit: small head and one dataset.'
+        control, limit: small head and one dataset. Re-scored on 2026-12-27 from 1.5 to 1.0: the conclusion says the branch
+        is safe but gives no benefit beyond added capacity and costs about 1.3 times more seconds per run, so the practical
+        gain is that of a narrow setting with no gain (anchor 1), like the other null results scored 1.0.'
       C: Morphological and tropical layers in hybrid networks are an active niche in 2025.
     search_queries:
     - tropical max-plus layer parallel branch alongside linear layer classification head CIFAR-10 parameter-matched control
     - hybrid linear-morphological neural network ablation extra branch capacity versus second linear branch accuracy
+    rescored_on: '2026-12-27'
